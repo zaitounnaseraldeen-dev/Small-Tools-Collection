@@ -1,0 +1,28 @@
+@echo off
+title Check Apps That May Use Camera or Microphone
+echo ==========================================
+echo     Checking Camera/Microphone Apps
+echo ==========================================
+echo.
+
+set "found=0"
+
+for %%P in (camera mic zoom skype teams discord obs) do (
+tasklist /FI "IMAGENAME eq %%P.exe" 2>nul | findstr /I "%%P.exe" >nul
+if not errorlevel 1 (
+echo [!] Application found: %%P
+set "found=1"
+)
+)
+
+echo.
+
+if "%found%"=="0" (
+echo [OK] No specified applications were found.
+) else (
+echo [!] These applications are currently running.
+echo     Their presence does not necessarily mean they are using the camera or microphone.
+)
+
+echo.
+pause

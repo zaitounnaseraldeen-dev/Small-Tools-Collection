@@ -1,0 +1,5 @@
+@echo off
+title Quick Scan with Windows Defender
+echo Scanning the system for spyware and other threats...
+powershell -Command "Start-MpScan -ScanType QuickScan"
+pause
